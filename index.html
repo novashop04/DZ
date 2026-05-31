@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر DZSTORE الإلكتروني | الدفع عند الاستلام</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <div class="bg-pink-600 text-white text-center py-2 text-xs sm:text-sm font-semibold tracking-wide">
+        Tوصيل سريع لـ 58 ولاية والدفع عند الاستلام! 🇩🇿
+    </div>
+
+    <header class="bg-white shadow-sm sticky top-0 z-40 backdrop-blur-md bg-white/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" onclick="showMainPage()" class="text-2xl font-black tracking-wider text-gray-900">
+                DZ<span class="text-pink-600">STORE</span>
+            </a>
+            <div class="text-xs sm:text-sm font-bold text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-full flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved"></i> تسوق آمن 100%
+            </div>
+        </div>
+    </header>
+
+    <main id="main-page" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col mb-10 border-b border-gray-100 pb-6">
+            <h3 class="text-2xl font-black text-gray-900 mb-2">منتجاتنا المتميزة</h3>
+            <p class="text-gray-500 text-sm">اضغط على المنتج لاستعراض الصور والشراء الفوري المباشر.</p>
+        </div>
+
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            </div>
+    </main>
+
+    <div id="product-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/50 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button onclick="closeProductModal()" class="absolute top-4 left-4 text-gray-400 hover:text-gray-900 text-2xl transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+                <div class="space-y-4">
+                    <div class="aspect-square bg-gray-50 rounded-2xl overflow-hidden">
+                        <img id="modal-main-image" src="" class="w-full h-full object-cover">
+                    </div>
+                    <div id="modal-thumbnails" class="grid grid-cols-4 gap-2"></div>
+                </div>
+
+                <div class="flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="bg-black text-white text-[10px] font-bold px-2.5 py-1 rounded-full id-tag"></span>
+                        <h2 id="modal-title" class="text-xl sm:text-2xl font-bold text-gray-950 mt-3 leading-tight"></h2>
+                        
+                        <div class="flex items-center space-x-2 space-x-reverse my-3 text-amber-400 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <span class="text-xs text-gray-400 font-medium mr-2">(4.9 تقييم)</span>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-xl mb-4">
+                            <div class="text-xs text-gray-500 mb-1">السعر الحصري</div>
+                            <div id="modal-price" class="text-2xl font-black text-pink-600"></div>
+                        </div>
+
+                        <p id="modal-description" class="text-gray-600 text-sm leading-relaxed"></p>
+                    </div>
+
+                    <div id="modal-action-buttons"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <section id="checkout-page" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 hidden">
+        
+        <button onclick="showMainPage()" class="mb-6 flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-pink-600 transition">
+            <i class="fa-solid fa-arrow-right"></i> العودة لتصفح المنتجات
+        </button>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-gray-100 border border-gray-100">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+                    <div class="w-10 h-10 bg-pink-50 text-pink-600 rounded-xl flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">معلومات الشحن والتوصيل</h2>
+                        <p class="text-xs text-gray-400 mt-0.5">يرجى ملء الخانات بعناية لضمان وصول طلبك سريعاً</p>
+                    </div>
+                </div>
+
+                <form id="order-form" onsubmit="handleOrderSubmit(event)" class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-2">الاسم الكامل *</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400"><i class="fa-regular fa-user"></i></span>
+                            <input type="text" id="cust-name" required class="w-full border border-gray-200 rounded-xl pr-11 pl-4 py-3 text-sm focus:outline-none focus:border-pink-500 transition placeholder:text-gray-300" placeholder="مثال: محمد بلقاسم">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-2">رقم الهاتف الجوال *</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400"><i class="fa-solid fa-phone"></i></span>
+                            <input type="tel" id="cust-phone" required class="w-full border border-gray-200 rounded-xl pr-11 pl-4 py-3 text-sm focus:outline-none focus:border-pink-500 transition text-left tracking-wide placeholder:text-gray-300" placeholder="0500000000">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-2">الولاية *</label>
+                            <select id="checkout-province" required onchange="calculateTotal()" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-pink-500 transition bg-white cursor-pointer">
+                                <option value="" disabled selected>اختر ولايتك...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-2">البلدية *</label>
+                            <input type="text" id="cust-city" required class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-pink-500 transition placeholder:text-gray-300" placeholder="اكتب اسم البلدية هنا">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-3">خيارات التوصيل المتاحة *</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            
+                            <label class="border-2 border-pink-500 bg-pink-50/20 rounded-2xl p-4 flex items-center justify-between cursor-pointer transition select-none group" id="home-delivery-lbl">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-pink-100 text-pink-600 rounded-xl flex items-center justify-center text-base">
+                                        <i class="fa-solid fa-house-chimney"></i>
+                                    </div>
+                                    <div>
+                                        <span class="block text-sm font-bold text-gray-900">توصيل إلى باب المنزل</span>
+                                        <span class="block text-[11px] text-gray-400 mt-0.5">مريح ويصلك لعنوانك</span>
+                                    </div>
+                                </div>
+                                <input type="radio" name="delivery_type" value="home" checked onchange="updateDeliveryOption('home')" class="w-4 h-4 accent-pink-600">
+                            </label>
+
+                            <label class="border-2 border-gray-200 rounded-2xl p-4 flex items-center justify-between cursor-pointer transition select-none hover:border-pink-300 group" id="office-delivery-lbl">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-gray-100 text-gray-500 group-hover:text-pink-600 group-hover:bg-pink-50 rounded-xl flex items-center justify-center text-base transition">
+                                        <i class="fa-solid fa-building-flag"></i>
+                                    </div>
+                                    <div>
+                                        <span class="block text-sm font-bold text-gray-900">الاستلام من مكتب الشحن</span>
+                                        <span class="block text-[11px] text-gray-400 mt-0.5">سعر أقل وتستلم بنفسك</span>
+                                    </div>
+                                </div>
+                                <input type="radio" name="delivery_type" value="office" onchange="updateDeliveryOption('office')" class="w-4 h-4 accent-pink-600">
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-2">ملاحظات إضافية (اختياري)</label>
+                        <textarea id="cust-notes" rows="3" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-pink-500 transition placeholder:text-gray-300 resize-none" placeholder="أي معلومات تود إخبارنا بها..."></textarea>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-black py-4 rounded-2xl shadow-xl shadow-pink-600/10 transition mt-4 text-base flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-check text-lg"></i>
+                        <span id="btn-text">تأكيد الطلب الآن (الدفع عند الاستلام)</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-xl shadow-gray-100/50 border border-gray-100 lg:sticky lg:top-28">
+                <h3 class="text-base font-bold text-gray-900 border-b border-gray-50 pb-3 mb-4">ملخص الطلب</h3>
+                
+                <div class="flex gap-4 bg-gray-50 p-4 rounded-2xl border border-gray-100 mb-5">
+                    <div class="w-20 h-20 bg-white rounded-xl overflow-hidden border border-gray-100 flex-shrink-0">
+                        <img id="checkout-product-img" src="" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex flex-col justify-between py-1">
+                        <h4 id="checkout-product-title" class="text-sm font-bold text-gray-900 line-clamp-2 leading-snug"></h4>
+                        <div class="text-xs text-gray-400">الكمية: 1</div>
+                        <div id="checkout-product-price" class="text-base font-black text-pink-600"></div>
+                    </div>
+                </div>
+
+                <div class="space-y-3 text-sm border-t border-gray-100 pt-4">
+                    <div class="flex justify-between text-gray-500">
+                        <span>سعر المنتج:</span>
+                        <span id="summary-subtotal" class="font-bold text-gray-800">0 د.ج</span>
+                    </div>
+                    <div class="flex justify-between text-gray-500">
+                        <span>سعر التوصيل (+50 د.ج عمولة):</span>
+                        <span class="text-emerald-600 font-bold" id="summary-shipping">اختر الولاية أولاً</span>
+                    </div>
+                    <div class="flex justify-between text-base font-black border-t border-dashed pt-3 text-gray-900">
+                        <span>المجموع الإجمالي:</span>
+                        <span id="summary-total" class="text-pink-600 text-lg">0 د.ج</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="overlay" onclick="closeProductModal()" class="fixed inset-0 bg-black/40 z-30 hidden transition-opacity"></div>
+
+    <footer class="bg-gray-900 text-gray-400 py-12 text-center text-sm border-t border-gray-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 space-y-4">
+            <p class="text-white font-bold text-lg">DZSTORE</p>
+            <p class="text-gray-500">خيارك الأول للحصول على أفضل إكسسوارات الألعاب الاحترافية في الجزائر.</p>
+            <p class="pt-6 text-xs text-gray-600">© 2026 جميع الحقوق محفوظة لمتجر DZSTORE.</p>
+        </div>
+    </footer>
+
+    <script>
+        // إعدادات تليجرام المباشرة الآمنة
+        const TELEGRAM_TOKEN = "8709434736:AAGRhJuBNaEjG8H2Bbqwl2g0W-suhFAA2xo";
+        const TELEGRAM_CHAT_ID = "8275297896";
+        const ADDITIONAL_COMMISSION = 50;
+
+        const provincesData = [
+            { id: 1, name: "01 - أدرار", office: 700, home: 1100 },
+            { id: 2, name: "02 - الشلف", office: 350, home: 550 },
+            { id: 3, name: "03 - الأغواط", office: 450, home: 650 },
+            { id: 4, name: "04 - أم البواقي", office: 400, home: 600 },
+            { id: 5, name: "05 - باتنة", office: 400, home: 600 },
+            { id: 6, name: "06 - بجاية", office: 400, home: 550 },
+            { id: 7, name: "07 - بسكرة", office: 450, home: 650 },
+            { id: 8, name: "08 - بشار", office: 700, home: 1100 },
+            { id: 9, name: "09 - البليدة", office: 300, home: 450 },
+            { id: 10, name: "10 - البويرة", office: 350, home: 500 },
+            { id: 11, name: "11 - تمنراست", office: 900, home: 1300 },
+            { id: 12, name: "12 - تبسة", office: 400, home: 650 },
+            { id: 13, name: "13 - تلمسان", office: 400, home: 600 },
+            { id: 14, name: "14 - تيارت", office: 400, home: 600 },
+            { id: 15, name: "15 - تيزي وزو", office: 350, home: 500 },
+            { id: 16, name: "16 - الجزائر العاصمة", office: 250, home: 400 },
+            { id: 17, name: "17 - الجلفة", office: 400, home: 600 },
+            { id: 18, name: "18 - جيجل", office: 400, home: 600 },
+            { id: 19, name: "19 - سطيف", office: 350, home: 550 },
+            { id: 20, name: "20 - سعيدة", office: 400, home: 600 },
+            { id: 21, name: "21 - سكيكدة", office: 400, home: 600 },
+            { id: 22, name: "22 - سيدي بلعباس", office: 400, home: 600 },
+            { id: 23, name: "23 - عنابة", office: 400, home: 600 },
+            { id: 24, name: "24 - قالمة", office: 400, home: 600 },
+            { id: 25, name: "25 - قسنطينة", office: 350, home: 550 },
+            { id: 26, name: "26 - المدية", office: 350, home: 500 },
+            { id: 27, name: "27 - مستغانم", office: 400, home: 600 },
+            { id: 28, name: "28 - المسيلة", office: 400, home: 600 },
+            { id: 29, name: "29 - معسكر", office: 400, home: 600 },
+            { id: 30, name: "30 - ورقلة", office: 550, home: 800 },
+            { id: 31, name: "31 - وهران", office: 350, home: 550 },
+            { id: 32, name: "32 - البيض", office: 500, home: 750 },
+            { id: 33, name: "33 - إليزي", office: 950, home: 1400 },
+            { id: 34, name: "34 - برج بوعريريج", office: 350, home: 550 },
+            { id: 35, name: "35 - بومرداس", office: 300, home: 450 },
+            { id: 36, name: "36 - الطارف", office: 400, home: 650 },
+            { id: 37, name: "37 - تندوف", office: 950, home: 1400 },
+            { id: 38, name: "38 - تيسمسيلت", office: 400, home: 600 },
+            { id: 39, name: "39 - الوادي", office: 500, home: 750 },
+            { id: 40, name: "40 - خنشلة", office: 400, home: 650 },
+            { id: 41, name: "41 - سوق أهراس", office: 400, home: 650 },
+            { id: 42, name: "42 - تيبازة", office: 300, home: 450 },
+            { id: 43, name: "43 - ميلة", office: 350, home: 550 },
+            { id: 44, name: "44 - عين الدفلى", office: 350, home: 550 },
+            { id: 45, name: "45 - النعامة", office: 500, home: 750 },
+            { id: 46, name: "46 - عين تموشنت", office: 400, home: 600 },
+            { id: 47, name: "47 - غرداية", office: 500, home: 700 },
+            { id: 48, name: "48 - غليزان", office: 400, home: 600 },
+            { id: 49, name: "49 - تيميمون", office: 750, home: 1200 },
+            { id: 50, name: "50 - برج باجي مختار", office: 1000, home: 1500 },
+            { id: 51, name: "51 - أولاد جلال", office: 500, home: 700 },
+            { id: 52, name: "52 - بني عباس", office: 750, home: 1200 },
+            { id: 53, name: "53 - عين صالح", office: 900, home: 1300 },
+            { id: 54, name: "54 - عين قزام", office: 1000, home: 1500 },
+            { id: 55, name: "55 - تقرت", office: 550, home: 800 },
+            { id: 56, name: "56 - الجانت", office: 1000, home: 1500 },
+            { id: 57, name: "57 - المغير", office: 550, home: 800 },
+            { id: 58, name: "58 - المنيعة", office: 550, home: 800 }
+        ];
+
+        // قاعدة بيانات المنتجات (تمت إضافة المنتج الجديد بنجاح)
+        const productsDatabase = [
+            {
+                id: 1,
+                title: "Lampe de chevet et veilleuse LED coloré pour décoration intérieure – مصباح ديكور",
+                price: 2200,
+                tag: "نسخة الاناقة ⭐️",
+                description: "✨ مصباح طاولة خشب وأكريليك بإضاءة LED – تصميم فني يخطف الأنظار ✨🌿 مواد عالية الجودة وصديقة للبيئةمصنوع من خشب طبيعي صديق للبيئة وأكريليك فاخر مع إضاءة LED عالية الجودة، دون أي انبعاثات ضارة مثل الفورمالديهايد، ليمنحك أمانًا وأناقة في آنٍ واحد.🎨 نقشة مخفية مذهلةالتصميم الفني لا يظهر إلا عند تشغيل الإضاءة، لتستمتع بتفاصيل غنية ومبهرة باللونين الأبيض والأسود أو بالألوان، مما يخلق تأثيرًا بصريًا ساحرًا.🎁 هدية فريدة ومميزةاختيار مثالي كهدية أصلية ومفاجئة للكبار والصغار، مناسبة لعيد الميلاد، أعياد الميلاد، عيد الحب، أو أي مناسبة خاصة.🏠 قطعة ديكور متعددة الاستعمالاتتتناسب مع غرف النوم، غرف الأطفال، غرف الترفيه، الممرات، صالات العرض، المقاهي، الفنادق، الأندية وغيرها، وتضيف لمسة فنية راقية لأي مكان.🔌 سهولة الاستخداموضعا تشغيل:3 بطاريات AA (غير مرفقة)أو عبر كابل USBتشغيل باللمس: لمسة واحدة لتشغيل الإضاءة📦 محتويات العلبة:1 مصباح ليلي1 كابل USB📏 أبعاد المنتج:5.3 سم (عمق) × 19.6 سم (عرض) × 9.2 سم (ارتفاع)🌟 مصباح ديكوري أنيق يجمع بين الفن، الإضاءة، والابتكار",
+                image: "Lampe de chevet et veilleuse LED coloré pour décoration intérieure/Lamp-3D-8.jpg",
+                imagesAlbum: [
+                    "Lampe de chevet et veilleuse LED coloré pour décoration intérieure/Lamp-3D-8.jpg",
+                    "Lampe de chevet et veilleuse LED coloré pour décoration intérieure/Lamp-3D-5.jpg",
+                    "Lampe de chevet et veilleuse LED coloré pour décoration intérieure/Lamp-3D-2.jpg",
+                    "Lampe de chevet et veilleuse LED coloré pour décoration intérieure/Lamp-3D-1.jpg",
+                    "Lampe de chevet et veilleuse LED coloré pour décoration intérieure/VX00000.gpj.jpeg",
+                    "Lampe de chevet et veilleuse LED coloré pour décoration intérieure/VX0000.jpeg",
+                    "Lampe de chevet et veilleuse LED coloré pour décoration intérieure/VX00.jpeg",
+                ]
+            },
+            {
+                id: 2,
+                title: "Manette PS4 Sans_High Copy–Edition Inter Miami",
+                price: 3200,
+                tag: "نسخة خاصة ⭐️",
+                description: "استمتع بتجربة لعب استثنائية مع ذراع تحكم بلايستيشن 4 اللاسلكية ذات الجودة العالية (High Copy). تأتي هذه النسخة الخاصة بتصميم مستوحى من نادي Inter Miami الأنيق، لتجمع بين الأداء الاحترافي والمظهر العصري الفريد.",
+                image: "Manette PS4 Sans_High Copy–Edition Inter Miami/1775732457708_617gaqlq_inter-miami-cnc.jpg",
+                imagesAlbum: [
+                    "Manette PS4 Sans_High Copy–Edition Inter Miami/1775732457708_617gaqlq_inter-miami-cnc.jpg",
+                    "Manette PS4 Sans_High Copy–Edition Inter Miami/1775732458001_vg3fn1ta_inter-miami-1.jpg"
+                ]
+            },
+            {
+                id: 3,
+                title: "Manette PS4 Sans (High Copy)–Edition FC25",
+                price: 3200, // يمكنك تعديل السعر هنا بحرية
+                tag: "إصدار محدود 🔥",
+                description: "انطلق إلى قمة الحماس مع النسخة الحصرية والخاصة بـ Edition FC25 لذراع تحكم بلايستيشن 4 اللاسلكية ذات الجودة العالية (High Copy). تصميم رياضي مذهل وأزرار سريعة الاستجابة لتمنحك الأفضلية والتحكم الكامل في كافة المباريات والمنافسات الاحترافية.",
+                image: "Manette PS4 Sans (High Copy)–Edition FC25/1775730550366_03129k7b_fc26-cnc.jpg", // يستعمل نفس مسارات الصور الحالية، يمكنك تبديلها لاحقاً بصور FC25
+                imagesAlbum: [
+                    "Manette PS4 Sans (High Copy)–Edition FC25/1775730550366_03129k7b_fc26-cnc.jpg",
+                    "Manette PS4 Sans (High Copy)–Edition FC25/1775730547325_lqwylb61_fc26-1.jpg"
+                ]
+            },
+            {
+                id: 4,
+                title: "Manette PS4 Sans(High Copy)Edition Captain America",
+                price: 3600, // يمكنك تعديل السعر هنا بحرية
+                tag: "إصدار محدود 🔥",
+                description: "انطلق إلى قمة الحماس مع النسخة الحصرية والخاصة بـ Edition FC25 لذراع تحكم بلايستيشن 4 اللاسلكية ذات الجودة العالية (High Copy). تصميم رياضي مذهل وأزرار سريعة الاستجابة لتمنحك الأفضلية والتحكم الكامل في كافة المباريات والمنافسات الاحترافية.",
+                image: "Manette PS4 Sans(High Copy)Edition Captain America/6012412610894040615.jpg", // يستعمل نفس مسارات الصور الحالية، يمكنك تبديلها لاحقاً بصور FC25
+                imagesAlbum: [
+                    "Manette PS4 Sans(High Copy)Edition Captain America/6012412610894040615.jpg",
+                    "Manette PS4 Sans(High Copy)Edition Captain America/6012412610894040612.jpg",
+                    "Manette PS4 Sans(High Copy)Edition Captain America/6012412610894040611.jpg",
+                    "Manette PS4 Sans(High Copy)Edition Captain America/6012412610894040610.jpg"
+                ]
+            },
+            {
+                id: 5,
+                title: "Manette PS4 Sans(High Copy)Edition COD BO6",
+                price: 3600, // يمكنك تعديل السعر هنا بحرية
+                tag: "إصدار محدود 🔥",
+                description: "انطلق إلى قمة الحماس مع النسخة الحصرية والخاصة بـ Edition FC25 لذراع تحكم بلايستيشن 4 اللاسلكية ذات الجودة العالية (High Copy). تصميم رياضي مذهل وأزرار سريعة الاستجابة لتمنحك الأفضلية والتحكم الكامل في كافة المباريات والمنافسات الاحترافية.",
+                image: "Manette PS4 Sans(High Copy)Edition COD BO6/6012412610894040623.jpg", // يستعمل نفس مسارات الصور الحالية، يمكنك تبديلها لاحقاً بصور FC25
+                imagesAlbum: [
+                    "Manette PS4 Sans(High Copy)Edition COD BO6/6012412610894040623.jpg",
+                    "Manette PS4 Sans(High Copy)Edition COD BO6/6012412610894040624 (1).jpg",
+                    "Manette PS4 Sans(High Copy)Edition COD BO6/6012412610894040622.jpg"
+                ]
+            },
+            {
+                id: 6,
+                title: "Manette PS4 Sans(High Copy)Edition Ghost Runner",
+                price: 3600, // يمكنك تعديل السعر هنا بحرية
+                tag: "إصدار محدود 🔥",
+                description: "انطلق إلى قمة الحماس مع النسخة الحصرية والخاصة بـ Edition FC25 لذراع تحكم بلايستيشن 4 اللاسلكية ذات الجودة العالية (High Copy). تصميم رياضي مذهل وأزرار سريعة الاستجابة لتمنحك الأفضلية والتحكم الكامل في كافة المباريات والمنافسات الاحترافية.",
+                image: "Manette PS4 Sans(High Copy)Edition Ghost Runner/6012412610894040613.jpg", // يستعمل نفس مسارات الصور الحالية، يمكنك تبديلها لاحقاً بصور FC25
+                imagesAlbum: [
+                    "Manette PS4 Sans(High Copy)Edition Ghost Runner/6012412610894040613.jpg",
+                    "Manette PS4 Sans(High Copy)Edition Ghost Runner/6012412610894040614.jpg",
+                    "Manette PS4 Sans(High Copy)Edition Ghost Runner/6012412610894040616.jpg",
+                    "Manette PS4 Sans(High Copy)Edition Ghost Runner/6012412610894040617.jpg"
+                ]
+            },
+            {
+                id: 7,
+                title: "Manette PS4 Sans(High Copy)Edition Street Fighter V2",
+                price: 3600, // يمكنك تعديل السعر هنا بحرية
+                tag: "إصدار محدود 🔥",
+                description: "انطلق إلى قمة الحماس مع النسخة الحصرية والخاصة بـ Edition FC25 لذراع تحكم بلايستيشن 4 اللاسلكية ذات الجودة العالية (High Copy). تصميم رياضي مذهل وأزرار سريعة الاستجابة لتمنحك الأفضلية والتحكم الكامل في كافة المباريات والمنافسات الاحترافية.",
+                image: "Manette PS4 Sans(High Copy)Edition Street Fighter V2/6012412610894040621.jpg", // يستعمل نفس مسارات الصور الحالية، يمكنك تبديلها لاحقاً بصور FC25
+                imagesAlbum: [
+                    "Manette PS4 Sans(High Copy)Edition Street Fighter V2/6012412610894040621.jpg",
+                    "Manette PS4 Sans(High Copy)Edition Street Fighter V2/6012412610894040620.jpg",
+                    "Manette PS4 Sans(High Copy)Edition Street Fighter V2/6012412610894040619.jpg",
+                    "Manette PS4 Sans(High Copy)Edition Street Fighter V2/6012412610894040618.jpg"
+                ]
+            },
+            {
+                id: 8,
+                title: "PS4 Sans(High Copy)Edition Ragnarok",
+                price: 3600, // يمكنك تعديل السعر هنا بحرية
+                tag: "إصدار محدود 🔥",
+                description: "انطلق إلى قمة الحماس مع النسخة الحصرية والخاصة بـ Edition FC25 لذراع تحكم بلايستيشن 4 اللاسلكية ذات الجودة العالية (High Copy). تصميم رياضي مذهل وأزرار سريعة الاستجابة لتمنحك الأفضلية والتحكم الكامل في كافة المباريات والمنافسات الاحترافية.",
+                image: "PS4 Sans(High Copy)Edition Ragnarok/6012412610894040628.jpg", // يستعمل نفس مسارات الصور الحالية، يمكنك تبديلها لاحقاً بصور FC25
+                imagesAlbum: [
+                    "PS4 Sans(High Copy)Edition Ragnarok/6012412610894040628.jpg",
+                    "PS4 Sans(High Copy)Edition Ragnarok/6012412610894040626.jpg",
+                    "PS4 Sans(High Copy)Edition Ragnarok/6012412610894040629.jpg",
+                    "PS4 Sans(High Copy)Edition Ragnarok/6012412610894040625.jpg"
+                ]
+            }
+        ];
+
+        let currentActiveProductId = null;
+
+        function initProvincesSelect() {
+            const selectEl = document.getElementById('checkout-province');
+            provincesData.forEach(prov => {
+                const opt = document.createElement('option');
+                opt.value = prov.id;
+                opt.innerText = prov.name;
+                selectEl.appendChild(opt);
+            });
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = "";
+            productsDatabase.forEach(product => {
+                grid.innerHTML += `
+                    <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between group">
+                        <div onclick="openProductModal(${product.id})" class="relative aspect-square bg-gray-50 overflow-hidden cursor-pointer">
+                            <img src="${product.image}" alt="${product.title}" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-black text-white text-[10px] font-bold px-2.5 py-1 rounded-full z-10">${product.tag}</span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-1 justify-between space-y-4">
+                            <div>
+                                <h4 onclick="openProductModal(${product.id})" class="font-bold text-gray-900 text-sm line-clamp-2 hover:text-pink-600 transition cursor-pointer mb-2">
+                                    ${product.title}
+                                </h4>
+                                <div class="flex text-amber-400 text-xs space-x-1 space-x-reverse">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 gap-2">
+                                <div class="font-black text-pink-600 text-base whitespace-nowrap">${product.price.toLocaleString()} <span class="text-xs font-bold">د.ج</span></div>
+                                <button onclick="goToCheckoutPage(${product.id})" class="bg-pink-600 hover:bg-pink-700 text-white font-bold py-2 px-3 rounded-xl transition duration-200 text-xs flex items-center gap-1.5 whitespace-nowrap">
+                                    <i class="fa-solid fa-bolt"></i> شراء الآن
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function openProductModal(productId) {
+            const product = productsDatabase.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modal-title').innerText = product.title;
+            document.getElementById('modal-price').innerHTML = `${product.price.toLocaleString()} <span class="text-sm font-bold">د.ج</span>`;
+            document.querySelector('.id-tag').innerText = product.tag;
+            document.getElementById('modal-description').innerText = product.description;
+            document.getElementById('modal-main-image').src = product.imagesAlbum[0];
+
+            const thumbsContainer = document.getElementById('modal-thumbnails');
+            thumbsContainer.innerHTML = "";
+            product.imagesAlbum.forEach(imgUrl => {
+                thumbsContainer.innerHTML += `
+                    <button onclick="changeModalImage('${imgUrl}')" class="border-2 border-transparent hover:border-pink-500 focus:border-pink-500 rounded-xl overflow-hidden aspect-square transition bg-gray-100">
+                        <img src="${imgUrl}" class="w-full h-full object-cover">
+                    </button>
+                `;
+            });
+
+            document.getElementById('modal-action-buttons').innerHTML = `
+                <button onclick="closeProductModal(); goToCheckoutPage(${product.id});" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>شراء المنتج الآن</span>
+                </button>
+            `;
+
+            document.getElementById('product-modal').classList.replace('hidden', 'flex');
+            document.getElementById('overlay').classList.remove('hidden');
+        }
+
+        function changeModalImage(src) {
+            document.getElementById('modal-main-image').src = src;
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.replace('flex', 'hidden');
+            document.getElementById('overlay').classList.add('hidden');
+        }
+
+        function goToCheckoutPage(productId) {
+            const product = productsDatabase.find(p => p.id === productId);
+            if (!product) return;
+
+            currentActiveProductId = productId;
+
+            document.getElementById('checkout-product-title').innerText = product.title;
+            document.getElementById('checkout-product-price').innerText = `${product.price.toLocaleString()} د.ج`;
+            document.getElementById('checkout-product-img').src = product.image;
+
+            document.getElementById('checkout-province').value = "";
+            document.getElementById('summary-subtotal').innerText = `${product.price.toLocaleString()} د.ج`;
+            document.getElementById('summary-shipping').innerText = "اختر الولاية أولاً";
+            document.getElementById('summary-total').innerText = `${product.price.toLocaleString()} د.ج`;
+
+            document.getElementById('main-page').classList.add('hidden');
+            document.getElementById('checkout-page').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function calculateTotal() {
+            if (!currentActiveProductId) return;
+
+            const product = productsDatabase.find(p => p.id === currentActiveProductId);
+            const provinceId = document.getElementById('checkout-province').value;
+            const deliveryType = document.querySelector('input[name="delivery_type"]:checked').value;
+
+            if (!provinceId) return;
+
+            const selectedProvince = provincesData.find(prov => prov.id == provinceId);
+            const baseShippingCost = (deliveryType === 'home') ? selectedProvince.home : selectedProvince.office;
+            const finalShippingCost = baseShippingCost + ADDITIONAL_COMMISSION;
+            const finalTotal = product.price + finalShippingCost;
+
+            document.getElementById('summary-shipping').innerText = `+ ${finalShippingCost} د.ج`;
+            document.getElementById('summary-shipping').className = "text-emerald-600 font-bold text-sm";
+            document.getElementById('summary-total').innerText = `${finalTotal.toLocaleString()} د.ج`;
+        }
+
+        function showMainPage() {
+            document.getElementById('checkout-page').classList.add('hidden');
+            document.getElementById('main-page').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateDeliveryOption(type) {
+            const homeLbl = document.getElementById('home-delivery-lbl');
+            const officeLbl = document.getElementById('office-delivery-lbl');
+
+            if (type === 'home') {
+                homeLbl.className = "border-2 border-pink-500 bg-pink-50/20 rounded-2xl p-4 flex items-center justify-between cursor-pointer transition select-none group";
+                officeLbl.className = "border-2 border-gray-200 rounded-2xl p-4 flex items-center justify-between cursor-pointer transition select-none hover:border-pink-300 group";
+            } else {
+                homeLbl.className = "border-2 border-gray-200 rounded-2xl p-4 flex items-center justify-between cursor-pointer transition select-none hover:border-pink-300 group";
+                officeLbl.className = "border-2 border-pink-500 bg-pink-50/20 rounded-2xl p-4 flex items-center justify-between cursor-pointer transition select-none group";
+            }
+
+            calculateTotal();
+        }
+
+        function handleOrderSubmit(event) {
+            event.preventDefault();
+
+            const submitBtn = document.getElementById('submit-btn');
+            const btnText = document.getElementById('btn-text');
+
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const provinceSelect = document.getElementById('checkout-province');
+            const provinceName = provinceSelect.options[provinceSelect.selectedIndex].text;
+            const city = document.getElementById('cust-city').value;
+            const deliveryTypeVal = document.querySelector('input[name="delivery_type"]:checked').value;
+            const deliveryTypeArabic = (deliveryTypeVal === 'home') ? "توصيل للمنزل 🏠" : "استلام من المكتب 🏢";
+            const notes = document.getElementById('cust-notes').value || "لا توجد ملاحظات";
+            
+            const product = productsDatabase.find(p => p.id === currentActiveProductId);
+            const totalBill = document.getElementById('summary-total').innerText;
+
+            submitBtn.disabled = true;
+            btnText.innerText = "جاري إرسال طلبك الفوري...";
+            submitBtn.classList.replace('bg-pink-600', 'bg-gray-400');
+
+            const telegramMessage = `
+<b>🔔 طلب جديد من متجر DZSTORE 🔔</b>
+
+📦 <b>المنتج المطلوب:</b> ${product.title}
+💰 <b>المجموع الإجمالي:</b> ${totalBill}
+
+👤 <b>معلومات الزبون:</b>
+• <b>الاسم الكامل:</b> ${name}
+• <b>رقم الهاتف:</b> <code>${phone}</code>
+
+📍 <b>عنوان التوصيل:</b>
+• <b>الولاية:</b> ${provinceName}
+• <b>البلدية:</b> ${city}
+• <b>نوع الشحن:</b> ${deliveryTypeArabic}
+
+📝 <b>ملاحظات الزبون:</b>
+"<i>${notes}</i>"
+
+⏰ <i>تم الإرسال تلقائياً من الموقع الإلكتروني</i>
+`;
+
+            const url = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`;
+
+            fetch(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: telegramMessage,
+                    parse_mode: "HTML"
+                })
+            })
+            .then(async response => {
+                if(response.ok) {
+                    alert("🎉 شكراً لك! تم إرسال طلبك بنجاح. سنتصل بك هاتفياً في غضون ساعات لتأكيد التوصيل.");
+                    showMainPage();
+                    document.getElementById('order-form').reset();
+                } else {
+                    const errData = await response.json();
+                    alert(`❌ تليجرام رفض الطلب! السبب: ${errData.description}\n(يرجى التأكد من الضغط على زر Start داخل البوت الخاص بك أولاً)`);
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("❌ فشل الاتصال بالسيرفر، تأكد من اتصال الإنترنت وأعد المحاولة.");
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                btnText.innerText = "تأكيد الطلب الآن (الدفع عند الاستلام)";
+                submitBtn.classList.replace('bg-gray-400', 'bg-pink-600');
+            });
+        }
+
+        window.onload = function() {
+            renderProducts();
+            initProvincesSelect();
+        };
+    </script>
+</body>
+</html>
